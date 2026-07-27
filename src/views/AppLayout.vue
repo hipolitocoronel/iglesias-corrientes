@@ -196,6 +196,7 @@ const canGoBack = computed(() => !['mapa', 'lista'].includes(route.name))
   flex-shrink: 0;
   position: relative;
   overflow: visible;
+  z-index: 30;
 }
 
 .nav-item {

@@ -100,7 +100,7 @@
           </div>
         </Transition>
 
-        <button type="submit" class="submit-btn" :disabled="loading">
+        <button type="submit" class="submit-btn" :disabled="loading || !puedeEnviar">
           <span v-if="loading" class="pi pi-spin pi-spinner"></span>
           <span v-else>Ingresar</span>
           <span v-if="!loading" class="pi pi-arrow-right submit-arrow"></span>
@@ -115,7 +115,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
@@ -130,11 +130,14 @@ const showPass = ref(false)
 const focusEmail = ref(false)
 const focusPass  = ref(false)
 
+const puedeEnviar = computed(() => email.value.trim() !== '' && password.value !== '')
+
 async function handleLogin() {
+  if (!puedeEnviar.value) return
   error.value = ''
   loading.value = true
   try {
-    await auth.login(email.value, password.value)
+    await auth.login(email.value.trim(), password.value)
     router.push({ name: 'mapa' })
   } catch {
     error.value = 'Email o contraseña incorrectos'
@@ -358,7 +361,7 @@ async function handleLogin() {
 .input-wrap--focus {
   border-color: var(--c-primary);
   box-shadow: 0 0 0 3px var(--c-primary-alpha);
-  background: white;
+  background: var(--c-surface);
 }
 
 .input-icon {
@@ -421,7 +424,7 @@ async function handleLogin() {
   gap: 0.6rem;
   width: 100%;
   padding: 0.9rem;
-  background: linear-gradient(135deg, var(--c-primary-light), var(--c-primary-dark));
+  background: linear-gradient(135deg, #8b5cf6, #5b21b6);
   color: white;
   border: none;
   border-radius: var(--radius-md);
@@ -440,8 +443,9 @@ async function handleLogin() {
 }
 
 .submit-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.55;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .submit-arrow {

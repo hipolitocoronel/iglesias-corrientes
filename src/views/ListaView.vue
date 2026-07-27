@@ -337,12 +337,19 @@ onMounted(async () => {
   display: flex;
   gap: 0.4rem;
   flex: 1;
+  min-width: 0;
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.filtros-wrap::-webkit-scrollbar {
+  display: none;
 }
 
 .orden-select {
   flex-shrink: 0;
-  min-width: 8.5rem;
+  min-width: 8rem;
 }
 
 .filtro-pill {

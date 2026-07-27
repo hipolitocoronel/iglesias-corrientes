@@ -70,7 +70,7 @@ export const useIglesiasStore = defineStore('iglesias', () => {
 
   function getImageUrl(iglesia, thumb = false) {
     if (!iglesia.foto) return null
-    return pb.files.getURL(iglesia, iglesia.foto, thumb ? { thumb: '400x300' } : {})
+    return pb.files.getUrl(iglesia, iglesia.foto, thumb ? { thumb: '400x300' } : {})
   }
 
   return {

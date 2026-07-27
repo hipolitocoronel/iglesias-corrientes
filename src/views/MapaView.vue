@@ -69,9 +69,19 @@
       </div>
     </Transition>
 
-    <div v-if="iglesiaStore.loading || !mapListo" class="mapa-loading">
-      <ProgressSpinner />
-    </div>
+    <Transition name="fade">
+      <div v-if="!mapListo" class="mapa-loading">
+        <div class="mapa-loading-box">
+          <div class="mapa-loading-mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11.1 1.8h1.8v1.6h1.6v1.8h-1.6v1.6h-1.8V5.2H9.5V3.4h1.6z"/>
+              <path d="M12 6.4 3.4 13.6V22H9v-3.8a3 3 0 0 1 6 0V22h5.6v-8.4z"/>
+            </svg>
+          </div>
+          <p class="mapa-loading-text">Cargando el mapa…</p>
+        </div>
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -86,7 +96,6 @@ import { haptic } from '@/lib/haptics'
 import { loadMaps } from '@/lib/maps'
 import { lightMapStyle, darkMapStyle } from '@/lib/mapStyles'
 import Tag from 'primevue/tag'
-import ProgressSpinner from 'primevue/progressspinner'
 
 const CENTRO = { lat: -27.4806, lng: -58.8341 }
 const selected = ref(null)
@@ -117,6 +126,11 @@ const iglesiasFiltradas = computed(() => {
   if (filtro.value === 'pendientes') return lista.filter(i => !i.visitada)
   return lista
 })
+
+function irADetalle(iglesia) {
+  haptic()
+  router.push({ name: 'iglesia-detalle', params: { id: iglesia.id } })
+}
 
 // ── Íconos ──────────────────────────────────────────────────────────────
 function iconoIglesia(visitada) {
@@ -446,6 +460,55 @@ onUnmounted(() => {
   z-index: 5;
 }
 
+.mapa-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mapa-loading-mark {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mapa-loading-mark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--c-primary-alpha);
+  border-top-color: var(--c-primary);
+  animation: mapa-spin 0.8s linear infinite;
+}
+
+.mapa-loading-mark svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--c-primary);
+  animation: mapa-pulse 1.4s ease-in-out infinite;
+}
+
+.mapa-loading-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c-text-muted);
+  letter-spacing: 0.02em;
+}
+
+@keyframes mapa-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mapa-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
 .iglesia-card-flotante {
   position: absolute;
   bottom: 1rem;
@@ -458,7 +521,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 0.75rem;
   box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-  z-index: 11;
+  z-index: 40;
   cursor: pointer;
 }
 

@@ -31,7 +31,7 @@ export const useVisitasStore = defineStore('visitas', () => {
 
   function getFotoUrls(visita) {
     if (!visita.fotos?.length) return []
-    return visita.fotos.map(f => pb.files.getURL(visita, f, { thumb: '600x400' }))
+    return visita.fotos.map(f => pb.files.getUrl(visita, f, { thumb: '600x400' }))
   }
 
   return { visitas, loading, fetchByIglesia, create, remove, getFotoUrls }
