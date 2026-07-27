@@ -2,21 +2,83 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+    <!-- ── Identidad / SEO básico ─────────────────────────────────── -->
+    <title>Iglesias Corrientes · Nuestro recorrido de fe por Corrientes Capital</title>
+    <meta
+      name="description"
+      content="Registrá y seguí tu recorrido de fe por las iglesias y parroquias católicas de Corrientes Capital: mapa interactivo, visitas, fotos y progreso de cada templo."
+    />
+    <meta name="keywords" content="iglesias Corrientes, parroquias Corrientes Capital, iglesias católicas, recorrido de fe, misas, santuarios, templos históricos" />
+    <meta name="author" content="Iglesias Corrientes" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#5B21B6" />
+
+    <!-- URL canónica -->
+    <link rel="canonical" href="https://iglesias-corrientes.vercel.app/" />
+
+    <!-- ── Íconos ─────────────────────────────────────────────────── -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+    <!-- ── PWA / móvil ────────────────────────────────────────────── -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="theme-color" content="#5B21B6" />
-    <title>Iglesias Corrientes</title>
+    <meta name="apple-mobile-web-app-title" content="Iglesias" />
+
+    <!-- ── Open Graph (Facebook / WhatsApp) ───────────────────────── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Iglesias Corrientes" />
+    <meta property="og:title" content="Iglesias Corrientes · Nuestro recorrido de fe" />
+    <meta
+      property="og:description"
+      content="Recorré y registrá las iglesias y parroquias católicas de Corrientes Capital: mapa, visitas, fotos y progreso de cada templo."
+    />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="https://iglesias-corrientes.vercel.app/" />
+    <meta property="og:image" content="https://iglesias-corrientes.vercel.app/pwa-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Iglesias Corrientes" />
+
+    <!-- ── Twitter / X ────────────────────────────────────────────── -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Iglesias Corrientes · Nuestro recorrido de fe" />
+    <meta
+      name="twitter:description"
+      content="Recorré y registrá las iglesias y parroquias católicas de Corrientes Capital: mapa, visitas, fotos y progreso."
+    />
+    <meta name="twitter:image" content="https://iglesias-corrientes.vercel.app/pwa-512x512.png" />
+
+    <!-- ── Datos estructurados (Schema.org) ───────────────────────── -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Iglesias Corrientes",
+        "description": "App para registrar y seguir el recorrido de fe por las iglesias y parroquias católicas de Corrientes Capital.",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-AR",
+        "url": "https://iglesias-corrientes.vercel.app/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ARS" }
+      }
+    </script>
+
+    <!-- ── Fuentes ────────────────────────────────────────────────── -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      <h1>Iglesias Corrientes</h1>
+      <p>Nuestro recorrido de fe por las iglesias y parroquias católicas de Corrientes Capital. Esta aplicación necesita JavaScript para funcionar.</p>
+    </noscript>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
