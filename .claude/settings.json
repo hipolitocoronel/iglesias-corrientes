@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npx vite *)",
+      "WebSearch",
+      "WebFetch(domain:www.argentino.com.ar)",
+      "WebFetch(domain:www.iela.org.ar)",
+      "WebFetch(domain:www.arzcorrientes.com.ar)",
+      "WebFetch(domain:es.wikipedia.org)",
+      "WebFetch(domain:corrientes.tur.ar)",
+      "WebFetch(domain:parroquiadelcarmenvcp.com.ar)",
+      "WebFetch(domain:iglesiametodista.org.ar)",
+      "WebFetch(domain:visitcorrientes.tur.ar)",
+      "WebFetch(domain:horariosmisa.com.ar)",
+      "WebFetch(domain:ar.near-place.com)",
+      "Bash(node scripts/seed.mjs)",
+      "Bash(npm remove *)"
+    ]
+  }
+}

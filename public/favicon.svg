@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#4C1D95"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g fill="#ffffff" transform="translate(106,106) scale(12.5)">
+    <!-- Cruz -->
+    <path d="M11.1 1.8h1.8v1.6h1.6v1.8h-1.6v1.6h-1.8V5.2H9.5V3.4h1.6z"/>
+    <!-- Nave con techo a dos aguas y puerta ojival -->
+    <path d="M12 6.4 3.4 13.6V22H9v-3.8a3 3 0 0 1 6 0V22h5.6v-8.4z"/>
+  </g>
+</svg>

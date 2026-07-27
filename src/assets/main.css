@@ -1,0 +1,181 @@
+/* ── Variables globales ─────────────────────────────────────────── */
+:root {
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Nunito', system-ui, sans-serif;
+
+  --c-primary:        #6D28D9;
+  --c-primary-light:  #8B5CF6;
+  --c-primary-dark:   #4C1D95;
+  --c-primary-alpha:  rgba(109, 40, 217, 0.12);
+
+  --c-accent:         #D97706;
+  --c-accent-light:   #F59E0B;
+
+  --c-green:          #16A34A;
+  --c-green-alpha:    rgba(22, 163, 74, 0.12);
+
+  --c-bg:             #FAF8F5;
+  --c-surface:        #FFFFFF;
+  --c-border:         #EAE4DC;
+  --c-border-strong:  #D6CDBF;
+
+  --c-text:           #1C1917;
+  --c-text-muted:     #78716C;
+  --c-text-light:     #A8A29E;
+
+  --radius-sm:  0.5rem;
+  --radius-md:  0.875rem;
+  --radius-lg:  1.25rem;
+  --radius-xl:  1.75rem;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,0.1),  0 4px 8px rgba(0,0,0,0.06);
+
+  color-scheme: light;
+}
+
+/* ── Modo oscuro ────────────────────────────────────────────────── */
+html.dark {
+  --c-primary:        #A78BFA;
+  --c-primary-light:  #C4B5FD;
+  --c-primary-dark:   #DDD6FE;
+  --c-primary-alpha:  rgba(167, 139, 250, 0.16);
+
+  --c-accent:         #F59E0B;
+  --c-accent-light:   #FBBF24;
+
+  --c-green:          #4ADE80;
+  --c-green-alpha:    rgba(74, 222, 128, 0.16);
+
+  --c-bg:             #17131F;
+  --c-surface:        #221B2E;
+  --c-border:         #322942;
+  --c-border-strong:  #443754;
+
+  --c-text:           #F5F3F7;
+  --c-text-muted:     #B8AEC6;
+  --c-text-light:     #837791;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.3);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,0.55), 0 4px 8px rgba(0,0,0,0.4);
+
+  color-scheme: dark;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Foco visible por teclado (accesibilidad) ───────────────────── */
+:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Respeta la preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html, body, #app {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ── Utilidades de página ───────────────────────────────────────── */
+.page {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--c-bg);
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-content {
+  padding: 1.25rem 1rem;
+  padding-bottom: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Tipografía ─────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* ── Override PrimeVue con nuestros colores ─────────────────────── */
+.p-button-primary,
+.p-button:not(.p-button-outlined):not(.p-button-text):not([severity]) {
+  background: var(--c-primary) !important;
+  border-color: var(--c-primary) !important;
+}
+
+.p-button-primary:hover,
+.p-button:not(.p-button-outlined):not(.p-button-text):not([severity]):hover {
+  background: var(--c-primary-dark) !important;
+  border-color: var(--c-primary-dark) !important;
+}
+
+.p-inputtext:focus,
+.p-textarea:focus {
+  border-color: var(--c-primary) !important;
+  box-shadow: 0 0 0 3px var(--c-primary-alpha) !important;
+}
+
+.p-select:focus-within {
+  border-color: var(--c-primary) !important;
+  box-shadow: 0 0 0 3px var(--c-primary-alpha) !important;
+}
+
+.p-checkbox.p-checkbox-checked .p-checkbox-box {
+  background: var(--c-primary) !important;
+  border-color: var(--c-primary) !important;
+}
+
+.p-selectbutton .p-togglebutton.p-togglebutton-checked {
+  background: var(--c-primary) !important;
+  border-color: var(--c-primary) !important;
+  color: white !important;
+}
+
+/* Chip activo */
+.filtro-active {
+  background: var(--c-primary) !important;
+  color: white !important;
+}
+
+/* ── Skeleton tono cálido ───────────────────────────────────────── */
+.p-skeleton {
+  background: linear-gradient(90deg, #ede8e0 25%, #e0d9cf 50%, #ede8e0 75%) !important;
+}
+
+/* ── Toast centrado ─────────────────────────────────────────────── */
+.p-toast {
+  font-family: var(--font-body) !important;
+}
